@@ -1,0 +1,52 @@
+{
+  "schema": "portfolio-screenshots-v1",
+  "project": "Project 6 - ML Deployment Platform",
+  "capture": "Stored application captures and real saved notebook outputs; no training or inference is executed.",
+  "screenshots": [
+    {
+      "file": "01-model-registry.png",
+      "title": "Two registered model packages",
+      "source": "05-model-registry.ipynb",
+      "cells": [
+        5,
+        7,
+        8
+      ],
+      "caption": "Actual MLflow v1 registrations, package identity and model smoke checks for reranking and fraud."
+    },
+    {
+      "file": "02-staging-gates.png",
+      "title": "HTTP qualification and release gates",
+      "source": "08-http-staging.ipynb",
+      "cells": [
+        8,
+        10,
+        12
+      ],
+      "caption": "Historical quality replay and separately scoped warm HTTP timing; an intentionally stricter fraud policy rejects promotion."
+    },
+    {
+      "file": "03-durable-promotion.png",
+      "title": "Durable release promotion",
+      "source": "09-durable-promotion.ipynb",
+      "cells": [
+        4,
+        6,
+        8
+      ],
+      "caption": "Saved promotion generation, committed release identity and process/lock recovery checks."
+    },
+    {
+      "file": "04-serving-rollback.png",
+      "title": "Serving rollback and quarantine",
+      "source": "11-serving-rollback.ipynb",
+      "cells": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "caption": "Injected HTTP 503s trigger restoration, fresh parity probes and quarantine. Serving images differ; learned weights remain MLflow v1."
+    }
+  ]
+}

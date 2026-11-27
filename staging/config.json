@@ -1,0 +1,17 @@
+{
+  "version": "step8-http-staging-v1",
+  "step7_suite_sha256": "666a93f60e8157707446fe25ac79db589d88f176de1e8e8445f73ce414b336bd",
+  "step6_report_sha256": "738d5ad2cb3b21ad7ddf3abae1f4f0836d6425699211fd819a12f82dd51e8428",
+  "network": "p6-step8-http-staging",
+  "network_internal": false,
+  "resources": {"cpus": 2, "memory": "2g", "tmpfs_mb": 64, "pids": 128},
+  "server": {"workers": 1, "threads": 2, "request_read_timeout_seconds": 2, "max_body_bytes": 1048576, "max_query_chars": 1024, "max_title_chars": 4096, "max_titles": 50, "max_feature_rows": 64},
+  "measurement": {"concurrency": 2, "connection": "new TCP connection per request", "arrival": "closed loop; two clients immediately issue the next request", "timeout_seconds": 30, "p95_method": "nearest rank: sorted[ceil(0.95*n)-1]", "scope": "Windows client JSON serialization, loopback HTTP to Docker Linux, queueing, schema validation, cached CPU inference, response transfer and JSON decoding; excludes cold startup and raw feature generation"},
+  "budget_rationale": "Prospective local staging acceptance budgets include HTTP, Docker Desktop scheduling and two-client queueing. They are illustrative demo budgets, distinct from the Step 4 in-process thresholds, and are frozen before measurements.",
+  "workloads": {
+    "reranker": {"host_port": 18681, "quality_selection": "all 128 frozen Step 4 query IDs in their original order; BM25 head at most 50; retain tail", "load_selection": "Step 4 fixed latency query BM25 head", "warmup_requests": 5, "measured_requests": 60, "batch_size": 50, "max_p95_ms": 1000.0, "max_error_rate": 0.0, "min_quality_delta": 0.0, "max_step4_cpu_drift": 0.000001, "max_training_reference_drift": 0.005},
+    "fraud": {"host_port": 18682, "quality_selection": "all 8472 label-mature test rows across the frozen Step 4 22-day population, chronological order", "quality_batch_size": 64, "load_selection": "Step 4 latency transaction, one named precomputed feature row", "warmup_requests": 10, "measured_requests": 100, "batch_size": 1, "max_p95_ms": 250.0, "max_error_rate": 0.0, "daily_review_budget": 20, "min_quality_delta": 0.0, "max_step4_cpu_drift": 0.0000000001, "max_training_reference_drift": 0.0000000001}
+  },
+  "parity_rationale": "Original two-row package smoke tolerances are unchanged. Full BERT replay additionally compares Windows FP32 to Linux native FP32 at 1e-6 (about eight float32 epsilons); upstream FP16 bound stays 0.005. Fraud scores use the existing 1e-10 bound.",
+  "rejecting_control": {"version": "step8-strict-quality-v1", "minimum_delta": 1.0, "scope": "Reject unchanged fresh measurements via a strict policy, without fabricating model degradation."}
+}

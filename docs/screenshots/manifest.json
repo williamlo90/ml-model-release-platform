@@ -1,0 +1,81 @@
+{
+  "schema": "portfolio-screenshot-evidence-v1",
+  "project": "Project 6 - ML Deployment Platform",
+  "rendered_at": "2026-11-19T18:15:52.345Z",
+  "model_executions": 0,
+  "screenshots": [
+    {
+      "file": "01-model-registry.png",
+      "title": "Two registered model packages",
+      "source": "05-model-registry.ipynb",
+      "cells": [
+        5,
+        7,
+        8
+      ],
+      "caption": "Actual MLflow v1 registrations, package identity and model smoke checks for reranking and fraud.",
+      "kind": "saved-notebook-output",
+      "sha256": "cca5837ebc73e2cfc1ced49cd2aa3aa0cf1645108ca1da408dcb0d4b9538e1c4",
+      "source_sha256": "c21019ea8049e3135543eca556ab8f8062517e9e5a5ad1f8329bb8511bb91b0c",
+      "report": "reports/01-model-registry.html",
+      "report_sha256": "b3c4a52b3ed026516ea106a2629d11a080bf36399b348a7170acff335a5a534a",
+      "width": 1280,
+      "height": 725
+    },
+    {
+      "file": "02-staging-gates.png",
+      "title": "HTTP qualification and release gates",
+      "source": "08-http-staging.ipynb",
+      "cells": [
+        8,
+        10,
+        12
+      ],
+      "caption": "Historical quality replay and separately scoped warm HTTP timing; an intentionally stricter fraud policy rejects promotion.",
+      "kind": "saved-notebook-output",
+      "sha256": "015320330bc6bbbc2e326f3c8e72b46d96b31cd91c6f5cb9d7dd39f076306d88",
+      "source_sha256": "fc10f93bafa6f7e384dac0a5e207a3d083677b3b03d92b63c273b509057e27bc",
+      "report": "reports/02-staging-gates.html",
+      "report_sha256": "e3956ca379388da6cddc6c7cdfbfedf533144d169db70dc6ec7d0ac9c3a23e9d",
+      "width": 1280,
+      "height": 1085
+    },
+    {
+      "file": "03-durable-promotion.png",
+      "title": "Durable release promotion",
+      "source": "09-durable-promotion.ipynb",
+      "cells": [
+        4,
+        6,
+        8
+      ],
+      "caption": "Saved promotion generation, committed release identity and process/lock recovery checks.",
+      "kind": "saved-notebook-output",
+      "sha256": "37b5a3b3ef115284af42de6a87aa9f4bab768835ee41b02dfaaa533bdc010a87",
+      "source_sha256": "265c51a4870621f078caebae029756c99a5007aabe6ee175c89cedcd575c3d00",
+      "report": "reports/03-durable-promotion.html",
+      "report_sha256": "21de0cbd8bdc3dba5d0d2b8477b7c1ce7def5ca281970f05efd365a0b063afed",
+      "width": 1280,
+      "height": 1299
+    },
+    {
+      "file": "04-serving-rollback.png",
+      "title": "Serving rollback and quarantine",
+      "source": "11-serving-rollback.ipynb",
+      "cells": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "caption": "Injected HTTP 503s trigger restoration, fresh parity probes and quarantine. Serving images differ; learned weights remain MLflow v1.",
+      "kind": "saved-notebook-output",
+      "sha256": "3ef746e3772aa3db66f41086109ef4605d850ba3e58edec628c266fc50ddbb37",
+      "source_sha256": "ed2c7cc11669616dc9958a5dca5f240239456b9bef2d9fbf6fc8817c8e7af535",
+      "report": "reports/04-serving-rollback.html",
+      "report_sha256": "aa582e74063b1f0f97b84fb467e0e0f4a69243808b946acc796deae9150ba18f",
+      "width": 1280,
+      "height": 1501
+    }
+  ]
+}

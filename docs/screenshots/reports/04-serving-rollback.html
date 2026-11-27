@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Serving rollback and quarantine</title><style>
+      *{box-sizing:border-box}body{margin:0;background:white;color:#171717;font:16px/1.5 Arial,sans-serif}main{padding:32px;width:1280px}h1{font-size:28px;line-height:1.2;margin:0 0 10px}h2{font-size:14px;color:#525252;margin:0 0 12px}p{margin:0 0 16px}.project{font-size:14px;color:#525252}section{border-top:1px solid #ddd;padding-top:18px;margin-top:20px}pre{font:15px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}table{border-collapse:collapse;max-width:100%;font-size:15px;margin:10px 0 16px}th,td{padding:8px 12px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}th{background:#f4f4f4}img{display:block;max-width:100%;height:auto;margin:12px 0}footer{margin-top:24px;padding-top:16px;border-top:1px solid #ddd;font-size:13px;color:#525252;overflow-wrap:anywhere}
+      </style></head><body><main><header><p class="project">Project 6 - ML Deployment Platform</p><h1>Serving rollback and quarantine</h1><p>Injected HTTP 503s trigger restoration, fresh parity probes and quarantine. Serving images differ; learned weights remain MLflow v1.</p></header><section><h2>Saved output · cell 4</h2><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Native model version</th>
+<th>MLflow run</th>
+<th>Same model provenance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>1</td>
+<td>94746bdf58aa43938f7b0b498574caf2</td>
+<td>True</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>1</td>
+<td>d6999b0a5dd94956b52a62f68169b71f</td>
+<td>True</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>fraud baseline image: sha256:78d21a98de86fb8e5489c241ac8fe47a999f4dffb3010268ee20a8983e66c8f9
+  candidate image: sha256:2d092cb5d3cfd70a3dd154e2f7b14d337ee283d6cc9bfc83975b45d1785695b8
+  unchanged package: 4583f9b59001256dd987268178838752ae10a74465dc84571588e7ab1837fe7a
+reranker baseline image: sha256:739a8ed81c2c86d36cc2fd100b2fc117e340f6d12ca17221232929865e8bf9d5
+  candidate image: sha256:41d7af62b947a412a6526042131639fb1fca72de5c238c544fb1114c2881c785
+  unchanged package: 5cbd904d9bee2fd8c4df255260e181cf1ab164dc9f34b0d1d7640cc6600e2739
+Proxy source: 6cdc4b994d00bb69bc0ac45de96515d8102cc5bef29e104b1168aaeaf5ba66b4
+</code></pre></section>
+<section><h2>Saved output · cell 6</h2><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Marker at gate</th>
+<th>Healthy after promotion</th>
+<th>Promotion UTC</th>
+<th>Fault enabled UTC</th>
+<th>Injected 503s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>False</td>
+<td>3</td>
+<td>2026-11-19T14:43:56.532884+00:00</td>
+<td>2026-11-19T14:43:57.235347+00:00</td>
+<td>3 / 3</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>False</td>
+<td>3</td>
+<td>2026-11-19T14:43:50.598450+00:00</td>
+<td>2026-11-19T14:43:51.106378+00:00</td>
+<td>3 / 3</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>Detector rule: {&#39;code&#39;: &#39;CONTROLLED_SERVING_REGRESSION&#39;, &#39;error_rate&#39;: 1.0, &#39;http_status&#39;: 503, &#39;minimum_failures&#39;: 3}
+</code></pre></section>
+<section><h2>Saved output · cell 8</h2><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Generation</th>
+<th>Active</th>
+<th>Previous</th>
+<th>Candidate eligible</th>
+<th>Fresh restored HTTP</th>
+<th>CPU drift</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>3</td>
+<td>baseline</td>
+<td>null</td>
+<td>False</td>
+<td>200, 200, 200</td>
+<td>0</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>3</td>
+<td>baseline</td>
+<td>null</td>
+<td>False</td>
+<td>200, 200, 200</td>
+<td>5.9604645e-08</td>
+</tr>
+</tbody></table>
+
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Controller exit</th>
+<th>Recovery</th>
+<th>Repeat rollback</th>
+<th>Known-bad promotion exit</th>
+<th>History actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>0</td>
+<td>ROLLED_BACK</td>
+<td>ALREADY_ROLLED_BACK</td>
+<td>6</td>
+<td>BOOTSTRAP &gt; PROMOTE &gt; ROLLBACK</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>94</td>
+<td>ROLLED_BACK</td>
+<td>ALREADY_ROLLED_BACK</td>
+<td>6</td>
+<td>BOOTSTRAP &gt; PROMOTE &gt; ROLLBACK</td>
+</tr>
+</tbody></table>
+</section>
+<section><h2>Saved output · cell 10</h2><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Serving release</th>
+<th>Container ID prefix</th>
+<th>Running</th>
+<th>Port</th>
+<th>Port open</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>reranker</td>
+<td>baseline</td>
+<td>ffc36c35864f</td>
+<td>False</td>
+<td>19881</td>
+<td>False</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>candidate</td>
+<td>20e5cb747580</td>
+<td>False</td>
+<td>19981</td>
+<td>False</td>
+</tr>
+<tr>
+<td>fraud</td>
+<td>baseline</td>
+<td>505b18f6b8b2</td>
+<td>False</td>
+<td>19882</td>
+<td>False</td>
+</tr>
+<tr>
+<td>fraud</td>
+<td>candidate</td>
+<td>7ffd053410a9</td>
+<td>False</td>
+<td>19982</td>
+<td>False</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>Main Step9 release directory, old sources/evidence/models, MLflow records and pre-existing containers unchanged.
+Review: python step11_demo.py review --report 427a6f68b7def4508f6841f053bb5b154c7e2cc17d58ec52786171558826c3b2
+</code></pre></section><footer>Source: 11-serving-rollback.ipynb · saved output cells 4, 6, 8, 10 (zero-based). Rendered from retained notebook outputs; no model execution.</footer></main></body></html>

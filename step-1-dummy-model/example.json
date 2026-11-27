@@ -1,0 +1,21 @@
+{
+  "kind": "dummy",
+  "input": {
+    "document_ids": [
+      "doc-a",
+      "doc-b"
+    ]
+  },
+  "expected_output": {
+    "ranking": [
+      {
+        "document_id": "doc-b",
+        "score": 70
+      },
+      {
+        "document_id": "doc-a",
+        "score": 10
+      }
+    ]
+  }
+}

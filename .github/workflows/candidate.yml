@@ -1,0 +1,31 @@
+name: Local CPU candidate checks
+on:
+  workflow_dispatch:
+    inputs:
+      project_directory:
+        description: Absolute project folder on the prepared self-hosted Windows runner
+        required: true
+        type: string
+jobs:
+  candidate:
+    runs-on: [self-hosted, Windows, X64]
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        workload: [reranker, fraud]
+    env:
+      P6_PROJECT_DIR: ${{ inputs.project_directory }}
+      P6_WORKLOAD: ${{ matrix.workload }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Build and validate the pinned local candidate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location -LiteralPath $env:P6_PROJECT_DIR
+          $runtime = Join-Path (Get-Location) 'data-local/step-4/_venv/Scripts/python.exe'
+          & $runtime pipeline/stage_dependencies.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $runtime step7_pipeline.py run --workload $env:P6_WORKLOAD
+          exit $LASTEXITCODE

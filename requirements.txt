@@ -1,0 +1,2 @@
+# Portable review requires Python 3.10+ and no third-party packages.
+# Live serving uses the frozen environments documented in REPRODUCE.md.

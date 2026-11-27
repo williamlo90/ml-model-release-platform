@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Render saved notebook evidence to portfolio screenshots; no model execution.",
+  "dependencies": {
+    "playwright": "1.62.1",
+    "marked": "17.0.5"
+  }
+}

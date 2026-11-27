@@ -1,0 +1,20 @@
+{
+  "version": "step9-local-promotion-v1",
+  "step8_suite_sha256": "9e552ecce166d7cfcde5467848158054823a421a01707aad6fc1e2935a2443ef",
+  "step8_measurement_sha256": "e2cc6cdb03c4e28c8a55e84bcfe06fea8854ce51cc6a0539884544e670f93464",
+  "accepted_images": {
+    "reranker": "sha256:739a8ed81c2c86d36cc2fd100b2fc117e340f6d12ca17221232929865e8bf9d5",
+    "fraud": "sha256:78d21a98de86fb8e5489c241ac8fe47a999f4dffb3010268ee20a8983e66c8f9"
+  },
+  "network": "p6-step9-release",
+  "resources": {"cpus": 2, "memory_bytes": 2147483648, "pids": 128, "tmpfs_mb": 64, "user": "65532:65532", "read_only": true},
+  "targets": {
+    "release": {"reranker": 18781, "fraud": 18782},
+    "proof-restart": {"reranker": 18881, "fraud": 18882},
+    "proof-identity": {"reranker": 18981},
+    "proof-lock": {"reranker": 19081, "fraud": 19082}
+  },
+  "verification": {"health_attempts": 80, "retry_seconds": 0.25, "http_timeout_seconds": 3, "fixture": "Original immutable package two-row smoke; original CPU and training-reference tolerances", "identity": "Exact accepted image ID, Step 8 manifest, package, model version, MLflow run, source and resources"},
+  "state": {"database": "data-local/step-9/release-state.sqlite", "journal_mode": "DELETE", "synchronous": "FULL", "lock": "OS file lock per target/service, held across intent, Docker effects, verification and commit", "bootstrap_previous": null},
+  "proofs": {"faults_only_on_isolated_targets": true, "hold_timeout_seconds": 60, "scope": "Real Python process termination at durable-intent, created-container and committed-state boundaries; no host power-loss or disk-failure claim"}
+}

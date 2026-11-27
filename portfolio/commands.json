@@ -1,0 +1,218 @@
+{
+  "scope": "Static source/flag and producer-before-consumer checks; these commands are not executed by the documentation checker. Live prerequisites must be restored first as described in REPRODUCE.md.",
+  "restored_prerequisites": [
+    "frozen-input-store",
+    "upstream-snapshots",
+    "cpu-runtime",
+    "accepted-serving-images",
+    "retained-main-containers"
+  ],
+  "commands": [
+    {
+      "id": "author-capsule",
+      "script": "step12_portfolio.py",
+      "argv": [
+        "pack"
+      ],
+      "requires": [
+        "frozen-input-store"
+      ],
+      "produces": [
+        "portable-capsule"
+      ]
+    },
+    {
+      "id": "portable-review",
+      "script": "step12_portfolio.py",
+      "argv": [
+        "review"
+      ],
+      "requires": [
+        "portable-capsule"
+      ],
+      "produces": [
+        "verified-summary"
+      ]
+    },
+    {
+      "id": "restore-frozen-gates",
+      "script": "step12_portfolio.py",
+      "argv": [
+        "restore-frozen"
+      ],
+      "requires": [
+        "portable-capsule"
+      ],
+      "produces": [
+        "frozen-step4-report",
+        "frozen-step6-report"
+      ]
+    },
+    {
+      "id": "stage-linux-dependencies",
+      "script": "pipeline/stage_dependencies.py",
+      "argv": [],
+      "requires": [
+        "cpu-runtime"
+      ],
+      "produces": [
+        "linux-dependencies"
+      ]
+    },
+    {
+      "id": "candidate-reranker",
+      "script": "step7_pipeline.py",
+      "argv": [
+        "run",
+        "--workload",
+        "reranker"
+      ],
+      "requires": [
+        "frozen-input-store",
+        "cpu-runtime",
+        "linux-dependencies",
+        "frozen-step4-report",
+        "frozen-step6-report"
+      ],
+      "produces": [
+        "candidate-reranker-result"
+      ]
+    },
+    {
+      "id": "candidate-fraud",
+      "script": "step7_pipeline.py",
+      "argv": [
+        "run",
+        "--workload",
+        "fraud"
+      ],
+      "requires": [
+        "frozen-input-store",
+        "cpu-runtime",
+        "linux-dependencies",
+        "frozen-step4-report",
+        "frozen-step6-report"
+      ],
+      "produces": [
+        "candidate-fraud-result"
+      ]
+    },
+    {
+      "id": "reject-strict-fraud",
+      "script": "step7_pipeline.py",
+      "argv": [
+        "run",
+        "--workload",
+        "fraud",
+        "--control",
+        "strict-policy"
+      ],
+      "requires": [
+        "frozen-input-store",
+        "cpu-runtime",
+        "linux-dependencies",
+        "frozen-step4-report",
+        "frozen-step6-report"
+      ],
+      "produces": [
+        "rejection-control"
+      ]
+    },
+    {
+      "id": "selected-reranker-state",
+      "script": "step9_promotion.py",
+      "argv": [
+        "status",
+        "--plan",
+        "7e4dfe64fec7c7bf680fa2b1bb9a894fd0d38d050b9534cbd71952994ade7776",
+        "--role",
+        "reranker"
+      ],
+      "requires": [
+        "frozen-input-store",
+        "cpu-runtime"
+      ],
+      "produces": [
+        "selected-reranker-state"
+      ]
+    },
+    {
+      "id": "selected-fraud-state",
+      "script": "step9_promotion.py",
+      "argv": [
+        "status",
+        "--plan",
+        "7e4dfe64fec7c7bf680fa2b1bb9a894fd0d38d050b9534cbd71952994ade7776",
+        "--role",
+        "fraud"
+      ],
+      "requires": [
+        "frozen-input-store",
+        "cpu-runtime"
+      ],
+      "produces": [
+        "selected-fraud-state"
+      ]
+    },
+    {
+      "id": "freeze-isolated-demo",
+      "script": "step11_rollback.py",
+      "argv": [
+        "prepare"
+      ],
+      "requires": [
+        "frozen-input-store",
+        "accepted-serving-images",
+        "cpu-runtime"
+      ],
+      "produces": [
+        "new-demo-plan"
+      ]
+    },
+    {
+      "id": "execute-isolated-demo",
+      "script": "step11_demo.py",
+      "argv": [
+        "run",
+        "--plan",
+        "<printed-demo-plan>"
+      ],
+      "requires": [
+        "new-demo-plan"
+      ],
+      "produces": [
+        "new-demo-report"
+      ]
+    },
+    {
+      "id": "review-isolated-demo",
+      "script": "step11_demo.py",
+      "argv": [
+        "review",
+        "--report",
+        "<printed-demo-report>"
+      ],
+      "requires": [
+        "new-demo-report"
+      ],
+      "produces": [
+        "reviewed-demo"
+      ]
+    },
+    {
+      "id": "stop-isolated-demo",
+      "script": "step11_rollback.py",
+      "argv": [
+        "cleanup",
+        "--plan",
+        "<printed-demo-plan>"
+      ],
+      "requires": [
+        "new-demo-plan"
+      ],
+      "produces": [
+        "stopped-demo"
+      ]
+    }
+  ]
+}

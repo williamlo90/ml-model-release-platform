@@ -1,0 +1,21 @@
+{
+  "version": "step10-bounded-monitor-v1",
+  "step9_plan_sha256": "7e4dfe64fec7c7bf680fa2b1bb9a894fd0d38d050b9534cbd71952994ade7776",
+  "step9_suite_sha256": "28bcc35079dc37285e5b0baf18f26fde7fb895b8617f634ef364c238e9fe4a1f",
+  "target": "release",
+  "roles": ["reranker", "fraud"],
+  "warmup_requests": 3,
+  "measured_requests": 20,
+  "concurrency": 1,
+  "inter_probe_seconds": 0.05,
+  "timeout_seconds": 3,
+  "max_response_bytes": 65536,
+  "identity": "Verify exact owned container/image/owner/loopback binding; exact accepted health identity before each predict and after the window; release-directory snapshot unchanged",
+  "fixture": "Original immutable two-row package smoke input and original CPU/training tolerances",
+  "latency": "Client JSON serialization through response transfer, decoding and connection close; new TCP connection per predict; excludes readiness checks, warmups, startup and gaps",
+  "p95": "Successful verified measured predict requests only; nearest rank sorted[ceil(0.95*n)-1]; null when no successes",
+  "error_rate": "Failed measured predict requests / all measured predict requests; warmups, health checks and labeled controls excluded",
+  "lifecycle": "Start only exact owned stopped release containers; stop only containers started by this collector; retain containers/images/volumes and confirm their ports closed",
+  "controls": "Separately labeled loopback HTTP parser controls: valid, empty 2xx, malformed 2xx, incomplete-body 2xx, partial-score-list 2xx, HTTP503 and closed-port transport; one invalid-schema request per live model",
+  "scope": "Bounded local monitor probes, not all user traffic, quality replay or saturation; historical Step8 gates retain their own source and window"
+}

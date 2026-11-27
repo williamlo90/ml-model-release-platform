@@ -1,0 +1,6 @@
+{
+  "model_services": 2,
+  "matched_fraud_feature_rows": 32251,
+  "portable_evidence_members": 40,
+  "scope": "Recorded local releases and serving-image recovery with unchanged MLflow v1 weights."
+}

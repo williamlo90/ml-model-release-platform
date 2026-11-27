@@ -1,0 +1,20 @@
+{
+  "version": "step11-serving-rollback-v1",
+  "step9_plan_sha256": "7e4dfe64fec7c7bf680fa2b1bb9a894fd0d38d050b9534cbd71952994ade7776",
+  "step9_suite_sha256": "28bcc35079dc37285e5b0baf18f26fde7fb895b8617f634ef364c238e9fe4a1f",
+  "step10_report_sha256": "4f3330906c934d94d0d255742b317073357511bb8eafb889d03d2cfe05d3f8fd",
+  "roles": ["reranker", "fraud"],
+  "ports": {"reranker": {"baseline": 19881, "candidate": 19981}, "fraud": {"baseline": 19882, "candidate": 19982}},
+  "parents": {"reranker": "sha256:739a8ed81c2c86d36cc2fd100b2fc117e340f6d12ca17221232929865e8bf9d5", "fraud": "sha256:78d21a98de86fb8e5489c241ac8fe47a999f4dffb3010268ee20a8983e66c8f9"},
+  "resources": {"cpus": 2, "memory_bytes": 2147483648, "pids": 128, "tmpfs_mb": 64, "user": "65532:65532", "read_only": true, "init": true},
+  "gate_requests": 3,
+  "post_promotion_requests": 3,
+  "failure_requests": 3,
+  "restored_requests": 3,
+  "detector": {"minimum_failures": 3, "error_rate": 1.0, "http_status": 503, "code": "CONTROLLED_SERVING_REGRESSION"},
+  "fault": {"initially_enabled": false, "marker": "/tmp/p6-step11-fault.json", "scope": "Explicit candidate-only demo marker enabled after candidate promotion; no trained-model degradation"},
+  "proxy": {"port": 8081, "native_port": 8080, "body_limit_bytes": 1048576, "read_timeout_seconds": 2, "native_timeout_seconds": 5},
+  "controller_proof": {"reranker": "Actual process exit94 after rollback target verification, before pointer commit; new invocation re-verifies and completes rollback"},
+  "state": {"journal_mode": "DELETE", "synchronous": "FULL", "rollback_previous": null, "failed_candidate": "durably quarantined; stale promotion refused"},
+  "scope": "Isolated local serving-release promotion/regression/rollback with unchanged native model v1; golden HTTP checks only; historical model quality remains Step8 evidence"
+}

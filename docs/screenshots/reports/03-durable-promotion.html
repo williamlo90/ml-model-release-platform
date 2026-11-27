@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Durable release promotion</title><style>
+      *{box-sizing:border-box}body{margin:0;background:white;color:#171717;font:16px/1.5 Arial,sans-serif}main{padding:32px;width:1280px}h1{font-size:28px;line-height:1.2;margin:0 0 10px}h2{font-size:14px;color:#525252;margin:0 0 12px}p{margin:0 0 16px}.project{font-size:14px;color:#525252}section{border-top:1px solid #ddd;padding-top:18px;margin-top:20px}pre{font:15px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}table{border-collapse:collapse;max-width:100%;font-size:15px;margin:10px 0 16px}th,td{padding:8px 12px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}th{background:#f4f4f4}img{display:block;max-width:100%;height:auto;margin:12px 0}footer{margin-top:24px;padding-top:16px;border-top:1px solid #ddd;font-size:13px;color:#525252;overflow-wrap:anywhere}
+      </style></head><body><main><header><p class="project">Project 6 - ML Deployment Platform</p><h1>Durable release promotion</h1><p>Saved promotion generation, committed release identity and process/lock recovery checks.</p></header><section><h2>Saved output · cell 4</h2><pre tabindex="0" role="region" aria-label="Saved notebook output"><code>Verified suite: 28bcc35079dc37285e5b0baf18f26fde7fb895b8617f634ef364c238e9fe4a1f
+State database: C:\Users\William\OneDrive\Dokumen\ML Projects Portfolio\Project 6 - ML Deployment Platform\data-local\step-9\release-state.sqlite
+SQLite settings: {&#39;integrity_check&#39;: &#39;ok&#39;, &#39;journal_mode&#39;: &#39;delete&#39;, &#39;synchronous&#39;: 2}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Active endpoint</th>
+<th>Generation</th>
+<th>Previous</th>
+<th>History rows</th>
+<th>Repeat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td><a href="http://127.0.0.1:18782">http://127.0.0.1:18782</a></td>
+<td>1</td>
+<td>None</td>
+<td>1</td>
+<td>ALREADY_ACTIVE</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td><a href="http://127.0.0.1:18781">http://127.0.0.1:18781</a></td>
+<td>1</td>
+<td>None</td>
+<td>1</td>
+<td>ALREADY_ACTIVE</td>
+</tr>
+</tbody></table>
+</section>
+<section><h2>Saved output · cell 6</h2><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>HTTP</th>
+<th>CPU drift</th>
+<th>Training drift</th>
+<th>Training artifact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>200</td>
+<td>0</td>
+<td>0</td>
+<td>17e5225bba2e98864cf142a1d420486657cd5d160f7be35a1dd9296fea249351</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>200</td>
+<td>5.9604645e-08</td>
+<td>0.00013053417</td>
+<td>colab-7cd47d6e149f</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>fraud accepted image: sha256:78d21a98de86fb8e5489c241ac8fe47a999f4dffb3010268ee20a8983e66c8f9
+  package: 4583f9b59001256dd987268178838752ae10a74465dc84571588e7ab1837fe7a
+  container: 679f4491c8fb956c98050a82532ac97532ee73b5928bc8e9016ebcce43d74d41
+reranker accepted image: sha256:739a8ed81c2c86d36cc2fd100b2fc117e340f6d12ca17221232929865e8bf9d5
+  package: 5cbd904d9bee2fd8c4df255260e181cf1ab164dc9f34b0d1d7640cc6600e2739
+  container: ca4fc5617d454f6fb2c0a0bab397fef09446752521395e88831fd2a35231b7ab
+</code></pre></section>
+<section><h2>Saved output · cell 8</h2><table>
+<thead>
+<tr>
+<th>Boundary / control</th>
+<th>Actual exit</th>
+<th>Observed recovery</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Durable intent</td>
+<td>91</td>
+<td>PROMOTED</td>
+</tr>
+<tr>
+<td>Created container</td>
+<td>92</td>
+<td>PROMOTED</td>
+</tr>
+<tr>
+<td>Committed; acknowledgement lost</td>
+<td>93</td>
+<td>ALREADY_ACTIVE</td>
+</tr>
+<tr>
+<td>Wrong owned image</td>
+<td>5</td>
+<td>PROMOTED</td>
+</tr>
+<tr>
+<td>Same-service writer</td>
+<td>4</td>
+<td>LOCK_BUSY</td>
+</tr>
+<tr>
+<td>Independent service</td>
+<td>0</td>
+<td>PROMOTED</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>Earlier artifacts, read-only MLflow records, Step 8 staging and pre-existing containers verified unchanged.
+Review command: python step9_proofs.py review --suite 28bcc35079dc37285e5b0baf18f26fde7fb895b8617f634ef364c238e9fe4a1f
+</code></pre></section><footer>Source: 09-durable-promotion.ipynb · saved output cells 4, 6, 8 (zero-based). Rendered from retained notebook outputs; no model execution.</footer></main></body></html>

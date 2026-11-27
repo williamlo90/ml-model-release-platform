@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HTTP qualification and release gates</title><style>
+      *{box-sizing:border-box}body{margin:0;background:white;color:#171717;font:16px/1.5 Arial,sans-serif}main{padding:32px;width:1280px}h1{font-size:28px;line-height:1.2;margin:0 0 10px}h2{font-size:14px;color:#525252;margin:0 0 12px}p{margin:0 0 16px}.project{font-size:14px;color:#525252}section{border-top:1px solid #ddd;padding-top:18px;margin-top:20px}pre{font:15px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}table{border-collapse:collapse;max-width:100%;font-size:15px;margin:10px 0 16px}th,td{padding:8px 12px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}th{background:#f4f4f4}img{display:block;max-width:100%;height:auto;margin:12px 0}footer{margin-top:24px;padding-top:16px;border-top:1px solid #ddd;font-size:13px;color:#525252;overflow-wrap:anywhere}
+      </style></head><body><main><header><p class="project">Project 6 - ML Deployment Platform</p><h1>HTTP qualification and release gates</h1><p>Historical quality replay and separately scoped warm HTTP timing; an intentionally stricter fraud policy rejects promotion.</p></header><section><h2>Saved output · cell 8</h2><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Baseline</th>
+<th>Fresh HTTP quality</th>
+<th>Delta</th>
+<th>CPU drift / limit</th>
+<th>Training drift / limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>0.327399</td>
+<td>0.335312</td>
+<td>0.007913</td>
+<td>5.5511151e-17 / 1e-10</td>
+<td>5.5511151e-17 / 1e-10</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>0.695090</td>
+<td>0.727040</td>
+<td>0.031950</td>
+<td>5.0663948e-07 / 1e-06</td>
+<td>0.00059616566 / 0.005</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>fraud coverage: {&#39;days&#39;: 22, &#39;positives&#39;: 1011, &#39;reviewed&#39;: 440, &#39;rows&#39;: 8472}
+reranker coverage: {&#39;candidate_rows&#39;: 2550, &#39;queries&#39;: 128, &#39;scored_pairs&#39;: 2550}
+Fraud positives caught: 339 / 1011 | reviews: 440
+</code></pre></section>
+<section><h2>Saved output · cell 10</h2><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Requests</th>
+<th>Errors</th>
+<th>p50 ms</th>
+<th>p95 ms</th>
+<th>Budget ms</th>
+<th>Observed requests/s</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>100</td>
+<td>0</td>
+<td>15.3161</td>
+<td>30.1136</td>
+<td>250.0</td>
+<td>123.30</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>60</td>
+<td>0</td>
+<td>69.7037</td>
+<td>71.6600</td>
+<td>1000.0</td>
+<td>28.76</td>
+<td>PASS</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>Client: {&#39;cpu&#39;: &#39;13th Gen Intel(R) Core(TM) i7-13620H&#39;, &#39;os&#39;: &#39;Windows&#39;, &#39;python&#39;: &#39;3.13.6&#39;}
+Network: p6-step8-http-staging | internal: False
+Scope: Windows client JSON serialization, loopback HTTP to Docker Linux, queueing, schema validation, cached CPU inference, response transfer and JSON decoding; excludes cold startup and raw feature generation
+</code></pre></section>
+<section><h2>Saved output · cell 12</h2><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Schema rejects</th>
+<th>Malformed / duplicate JSON</th>
+<th>Truncated body</th>
+<th>Stalled body</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fraud</td>
+<td>422, 422, 422, 422</td>
+<td>400 / 400</td>
+<td>400</td>
+<td>408</td>
+<td>200</td>
+</tr>
+<tr>
+<td>reranker</td>
+<td>422, 422, 422, 422</td>
+<td>400 / 400</td>
+<td>400</td>
+<td>408</td>
+<td>200</td>
+</tr>
+</tbody></table>
+
+<pre tabindex="0" role="region" aria-label="Saved notebook output"><code>Strict-policy CLI exit: 3 | decision: FAIL
+Default staging decision: PASS
+Earlier files, MLflow records and pre-existing containers verified unchanged.
+</code></pre></section><footer>Source: 08-http-staging.ipynb · saved output cells 8, 10, 12 (zero-based). Rendered from retained notebook outputs; no model execution.</footer></main></body></html>

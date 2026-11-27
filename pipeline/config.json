@@ -1,0 +1,64 @@
+{
+  "base_image": "python@sha256:2b09112b54420d2e3e814f2cbe34e8e54d32b8c5abd4e72e89cda4758fc6400a",
+  "negative_policy": {
+    "min_delta": 1.0,
+    "version": "strict-quality-v1"
+  },
+  "version": "step7-local-cpu-v1",
+  "workloads": {
+    "fraud": {
+      "feature_parity_report_sha256": "738d5ad2cb3b21ad7ddf3abae1f4f0836d6425699211fd819a12f82dd51e8428",
+      "feature_source_sha256": "221d538e4a447defb021b1f4640344f962aa36e8d89ba4fae6978a7b600eaa75",
+      "model_name": "p6-fraud-lightgbm",
+      "model_version": "1",
+      "package_sha256": "4583f9b59001256dd987268178838752ae10a74465dc84571588e7ab1837fe7a",
+      "policy": {
+        "daily_budget": 20,
+        "feature_columns": [
+          "amount_cents",
+          "customer_tx_count",
+          "customer_amount_sum_cents",
+          "terminal_tx_count",
+          "terminal_amount_sum_cents"
+        ],
+        "latency_samples": 100,
+        "max_abs_parity_error": 1e-10,
+        "max_p95_ms": 5.0,
+        "metric": "recall_at_daily_budget",
+        "min_delta": 0.0,
+        "warmup": 10
+      },
+      "run_id": "94746bdf58aa43938f7b0b498574caf2"
+    },
+    "reranker": {
+      "model_name": "p6-esci-bert-tiny",
+      "model_version": "1",
+      "package_sha256": "5cbd904d9bee2fd8c4df255260e181cf1ab164dc9f34b0d1d7640cc6600e2739",
+      "policy": {
+        "gains": [
+          1.0,
+          0.1,
+          0.01,
+          0.0
+        ],
+        "labels": [
+          "E",
+          "S",
+          "C",
+          "I"
+        ],
+        "latency_samples": 60,
+        "max_abs_parity_error": 0.005,
+        "max_length": 64,
+        "max_p95_ms": 500.0,
+        "metric": "ndcg_at_10",
+        "min_delta": 0.0,
+        "queries": 128,
+        "selection_salt": "p6-step4-esci-test-v1",
+        "top_k": 50,
+        "warmup": 5
+      },
+      "run_id": "d6999b0a5dd94956b52a62f68169b71f"
+    }
+  }
+}

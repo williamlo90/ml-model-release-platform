@@ -1,0 +1,128 @@
+{
+  "sources": {
+    "bert_reference": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/test_predictions.parquet",
+      "sha256": "07fd3ba2fed99ecb873e19dc2d1501d1bce6aeef17759ca59f0e9b4df9737c00"
+    },
+    "bert_report": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/metrics.json",
+      "sha256": "4707abb14da365a7817174e1e49fb2278f08a3f1108a1ec499bdcc17920167c2"
+    },
+    "bm25_predictions": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-bm25/bf1cbc6b27fcaf663dc3f405d63dc69fbc4bb3de803f504832cf3b8cfc654840/predictions.parquet",
+      "sha256": "d8af097d5324c43a553f336c68f7558a0205e16d1ec1ada5b47a5799c18e265e"
+    },
+    "bm25_report": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-bm25/bf1cbc6b27fcaf663dc3f405d63dc69fbc4bb3de803f504832cf3b8cfc654840/metrics.json",
+      "sha256": "1550001e5f1b1a0699284726aa6a6c842bac534ddc16bb2fd4fdd5100365e5b1"
+    },
+    "checkpoint/config.json": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/checkpoint/config.json",
+      "sha256": "c0373c51c1e754c987bf9c5283169843d40af153ab919a4ce2a083eae5c5d764"
+    },
+    "checkpoint/model.safetensors": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/checkpoint/model.safetensors",
+      "sha256": "9ef057d30b865fd53ea0cc5ee2b137f9cd71149461a40a99f633c1237b3539b7"
+    },
+    "checkpoint/special_tokens_map.json": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/checkpoint/special_tokens_map.json",
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "checkpoint/tokenizer.json": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/checkpoint/tokenizer.json",
+      "sha256": "41b9d12a4c559e4098f30173bc0f76d092c43d7b1f873e7027da45a256f30f87"
+    },
+    "checkpoint/tokenizer_config.json": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/checkpoint/tokenizer_config.json",
+      "sha256": "e711904cac23112776b678356ccf702cf934babaa01125f698ac43bf9ad38e73"
+    },
+    "checkpoint/vocab.txt": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-reranker/colab-7cd47d6e149f/checkpoint/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "esci_candidates": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-us-task1/b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4/candidates.parquet",
+      "sha256": "805086f4c913ade4e987a1a8e0b4d2a9e0afdfafa116761203f6033bf90ad746"
+    },
+    "esci_manifest": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-us-task1/b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4/manifest.json",
+      "sha256": "5e7ff79890da08e6a21f9e40121b338cb039241669e79fb7d17bec29000121f7"
+    },
+    "esci_queries": {
+      "path": "Product Search & Learning to Rank/artifacts/esci-us-task1/b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4/query_splits.parquet",
+      "sha256": "32ab670dd91f767c0f2bb9955d86e5b05cc460ed2234644bbbcdfc29a1ff6578"
+    },
+    "fraud_features": {
+      "path": "Transaction Fraud Scoring/outputs/step-2/414ce4ce9794ff47987465c70822b4121a0a1dede7cddefd3859c787e85c35e6/features.csv",
+      "sha256": "29cff6624339dd12aa17302631a75e801fb552c3d450154069a55e78829ee79f"
+    },
+    "fraud_manifest": {
+      "path": "Transaction Fraud Scoring/outputs/step-2/414ce4ce9794ff47987465c70822b4121a0a1dede7cddefd3859c787e85c35e6/manifest.json",
+      "sha256": "414ce4ce9794ff47987465c70822b4121a0a1dede7cddefd3859c787e85c35e6"
+    },
+    "lgbm_model": {
+      "path": "Transaction Fraud Scoring/outputs/step-4/17e5225bba2e98864cf142a1d420486657cd5d160f7be35a1dd9296fea249351/lightgbm.txt",
+      "sha256": "f431fd67d6b64809d8f3ae257b12997aec834e63c81690710f0a5d16b1ac24f9"
+    },
+    "lgbm_reference": {
+      "path": "Transaction Fraud Scoring/outputs/step-4/17e5225bba2e98864cf142a1d420486657cd5d160f7be35a1dd9296fea249351/heldout_scores.csv",
+      "sha256": "98db827a04a60ee769dea95005c7a5538b9ab54d751e7cee2c67f68e958a5c89"
+    },
+    "lgbm_report": {
+      "path": "Transaction Fraud Scoring/outputs/step-4/17e5225bba2e98864cf142a1d420486657cd5d160f7be35a1dd9296fea249351/metrics.json",
+      "sha256": "17e5225bba2e98864cf142a1d420486657cd5d160f7be35a1dd9296fea249351"
+    },
+    "lr_reference": {
+      "path": "Transaction Fraud Scoring/outputs/step-3/ca657fbef1fcdf4316790a1cb2456cd9b72ed0ad7e5d12d77c283be0b6814965/heldout_scores.csv",
+      "sha256": "d406240a53b4675bae6a96822147cd504941948a8235a90db6b9af1d9cb96458"
+    },
+    "lr_report": {
+      "path": "Transaction Fraud Scoring/outputs/step-3/ca657fbef1fcdf4316790a1cb2456cd9b72ed0ad7e5d12d77c283be0b6814965/metrics.json",
+      "sha256": "ca657fbef1fcdf4316790a1cb2456cd9b72ed0ad7e5d12d77c283be0b6814965"
+    }
+  },
+  "threads": 2,
+  "version": "step4-cpu-v1",
+  "workloads": {
+    "fraud": {
+      "daily_budget": 20,
+      "feature_columns": [
+        "amount_cents",
+        "customer_tx_count",
+        "customer_amount_sum_cents",
+        "terminal_tx_count",
+        "terminal_amount_sum_cents"
+      ],
+      "latency_samples": 100,
+      "max_abs_parity_error": 1e-10,
+      "max_p95_ms": 5.0,
+      "metric": "recall_at_daily_budget",
+      "min_delta": 0.0,
+      "warmup": 10
+    },
+    "reranker": {
+      "gains": [
+        1.0,
+        0.1,
+        0.01,
+        0.0
+      ],
+      "labels": [
+        "E",
+        "S",
+        "C",
+        "I"
+      ],
+      "latency_samples": 60,
+      "max_abs_parity_error": 0.005,
+      "max_length": 64,
+      "max_p95_ms": 500.0,
+      "metric": "ndcg_at_10",
+      "min_delta": 0.0,
+      "queries": 128,
+      "selection_salt": "p6-step4-esci-test-v1",
+      "top_k": 50,
+      "warmup": 5
+    }
+  }
+}
